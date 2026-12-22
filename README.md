@@ -1,13 +1,12 @@
 # SaaS 周期用量计费
 
-在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+在 Evidence 桌面端打开本仓库根目录。
 
-下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+使用 Node.js 22.22.2 或更高的 22.x 版本和 npm。在本仓库根目录运行以下命令。安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 一起装入 `.evidence-cli/`。请核对打印的版本。安装失败时先检查该版本是否已发布，再检查是否允许安装可选依赖。
 
 ```sh
-pnpm install
-pnpm examples:fetch saas-usage-billing
-pnpm nx build cli
+scripts/install-evidence
+scripts/evidence --version
 ```
 
 企业订阅 API 套餐，签约时锁定两档费率。每个账期先走额度申请，再凭计量回执核销用量。月底账单只累计当期凭证；不同账期不混算。
@@ -22,12 +21,12 @@ pnpm nx build cli
 
 ## 运行案例
 
-在仓库根目录运行 `pnpm install` 和 `pnpm nx build cli` 后执行：
+在仓库根目录运行以下命令。
 
 ```sh
-pnpm evidence check --workspace examples/saas-usage-billing --scope d66edb68-d7ae-58c3-aed4-59ffab2ceba1
-pnpm evidence story --workspace examples/saas-usage-billing --flow within-quota-and-overage-paid
-pnpm evidence export --workspace examples/saas-usage-billing --verify
+scripts/evidence check --workspace . --scope d66edb68-d7ae-58c3-aed4-59ffab2ceba1
+scripts/evidence story --workspace . --flow within-quota-and-overage-paid
+scripts/evidence export --workspace . --verify
 ```
 
 在桌面端打开本工作区，按 `Cmd/Ctrl+3` 进入业务流。回放 `within-quota-and-overage-paid`，展开两笔用量到同一账单的证据链。在「账单付款申请」通过 What-If 模拟到期未支付，再切到欠费分支查看补缴和恢复。
