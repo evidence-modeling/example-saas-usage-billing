@@ -1,5 +1,15 @@
 # SaaS 周期用量计费
 
+在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+
+下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+
+```sh
+pnpm install
+pnpm examples:fetch saas-usage-billing
+pnpm nx build cli
+```
+
 企业订阅 API 套餐，签约时锁定两档费率。每个账期先走额度申请，再凭计量回执核销用量。月底账单只累计当期凭证；不同账期不混算。
 
 ## 看哪些规则
